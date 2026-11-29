@@ -188,6 +188,14 @@
   --tw-gradient-from: var(--accent-primary) var(--tw-gradient-from-position) !important;
 }
 
+[class*="to-[#A87BF5]"] {
+  --tw-gradient-to: var(--accent-light) var(--tw-gradient-to-position) !important;
+}
+
+[class*="from-[#A87BF5]"] {
+  --tw-gradient-from: var(--accent-light) var(--tw-gradient-from-position) !important;
+}
+
 /* Selection Color */
 ::selection {
   background-color: var(--accent-primary) !important;

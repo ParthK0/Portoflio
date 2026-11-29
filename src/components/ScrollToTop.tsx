@@ -6,11 +6,18 @@ export const ScrollToTop = () => {
 
   useEffect(() => {
     if (hash) {
-      const element = document.querySelector(hash);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
+      let attempts = 0;
+      const scrollToElement = () => {
+        const element = document.querySelector(hash);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        } else if (attempts < 15) {
+          attempts++;
+          setTimeout(scrollToElement, 50);
+        }
+      };
+      scrollToElement();
+      return;
     }
     // Ensure instant reset on route change so leaving page doesn't stutter upward
     document.documentElement.style.scrollBehavior = 'auto';

@@ -53,7 +53,7 @@ const EDITORIAL_PROJECTS: EditorialProjectCard[] = [
       'MediaPipe',
     ],
     coverImage: '/images/probe/dashboardhero.png',
-    githubUrl: 'https://github.com/ParthK0',
+    githubUrl: 'https://github.com/jatingarg850/Knotic.git',
   },
   {
     id: 'reconcraft',
@@ -320,7 +320,7 @@ export const HomeProjects: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* View System · Source Links */}
+                    {/* View System · Case Study · Source Links */}
                     <div className="flex flex-wrap items-center gap-2.5 pt-3 border-t border-white/10 text-xs font-semibold">
                       <button
                         onClick={() => setSelectedProject(originalProject || null)}
@@ -329,6 +329,14 @@ export const HomeProjects: React.FC = () => {
                         <Eye className="w-3.5 h-3.5" />
                         <span>View System</span>
                       </button>
+
+                      <Link
+                        to={`/work/${item.id === 'reconcraft' ? 'reconpilot' : item.id === 'skt' ? 'shree-krishna-transport' : item.id}`}
+                        className="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-neutral-900 border border-neutral-700 text-white rounded-lg hover:border-[var(--accent-primary)] hover:text-[var(--accent-light)] transition-colors flex items-center gap-1.5"
+                      >
+                        <span>Case Study</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
 
                       {item.liveUrl && (
                         <a
@@ -357,8 +365,17 @@ export const HomeProjects: React.FC = () => {
                   {/* Right Column: Clean Photo (5 cols) */}
                   <div className="lg:col-span-5 flex flex-col justify-center">
                     <div
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`View ${item.name} system overview`}
                       onClick={() => setSelectedProject(originalProject || null)}
-                      className="overflow-hidden rounded-xl sm:rounded-2xl border border-white/20 bg-black group/img cursor-pointer aspect-[16/10] max-h-[340px] shadow-2xl transition-all duration-300 hover:border-white/60"
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setSelectedProject(originalProject || null);
+                        }
+                      }}
+                      className="overflow-hidden rounded-xl sm:rounded-2xl border border-white/20 bg-black group/img cursor-pointer aspect-[16/10] max-h-[340px] shadow-2xl transition-all duration-300 hover:border-white/60 focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] outline-none"
                     >
                       <img
                         src={item.coverImage}

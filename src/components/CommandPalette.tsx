@@ -235,6 +235,8 @@ export const CommandPalette: React.FC = () => {
     : allItems;
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (filteredItems.length === 0) return;
+
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       setSelectedIndex((prev) => {

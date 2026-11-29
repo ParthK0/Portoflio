@@ -11,19 +11,19 @@ import {
   Linkedin, 
   Code2, 
   ArrowRight, 
-  ArrowUpRight,
   BookOpen,
   Users,
   CheckCircle2,
   Award,
   ChevronRight,
   Camera,
-  X
+  X,
+  Cpu
 } from 'lucide-react';
 import { Experience } from '../components/Experience';
 import { LeetCodeStats } from '../components/LeetCodeStats';
 import { GitHubActivity } from '../components/GitHubActivity';
-import { PERSONAL_INFO, EDUCATION_ITEMS, CERTIFICATIONS, LEADERSHIP_ITEMS } from '../data/portfolioData';
+import { PERSONAL_INFO, EDUCATION_ITEMS, CERTIFICATIONS, LEADERSHIP_ITEMS, ARCHITECTURE_DECISIONS } from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
 
 const ABOUT_GALLERY_IMAGES: string[] = [
@@ -483,21 +483,30 @@ export const AboutPage: React.FC = () => {
         {/* Full-bleed Horizontal Marquee Carousel (Clean: No Names on Images) */}
         <div className="relative w-full overflow-hidden py-3 group">
           {/* Edge Fade Gradients */}
-          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-[#111111] via-[#111111]/80 to-transparent z-10" />
-          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-l from-[#111111] via-[#111111]/80 to-transparent z-10" />
+          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-28 bg-gradient-to-r from-[#111111] via-[#111111]/80 to-transparent z-10" />
+          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-28 bg-gradient-to-l from-[#111111] via-[#111111]/80 to-transparent z-10" />
 
           {/* Scrolling Strip: Double-mapped for seamless infinite loop */}
           <div className="animate-photo-marquee flex items-center gap-5 px-4">
             {[...ABOUT_GALLERY_IMAGES, ...ABOUT_GALLERY_IMAGES].map((src, pIdx) => (
               <div
                 key={pIdx}
+                role="button"
+                tabIndex={0}
+                aria-label={`View campus community photo ${(pIdx % ABOUT_GALLERY_IMAGES.length) + 1}`}
                 onClick={() => setSelectedPhoto(src)}
-                className="w-72 sm:w-84 h-52 sm:h-60 shrink-0 relative rounded-2xl overflow-hidden border border-[#262626] bg-[#161616] group/card hover:border-[#9D6BEE]/70 transition-all duration-300 cursor-pointer shadow-lg shadow-black/50"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedPhoto(src);
+                  }
+                }}
+                className="w-72 sm:w-84 h-52 sm:h-60 shrink-0 relative rounded-2xl overflow-hidden border border-[#262626] bg-[#161616] group/card hover:border-[#9D6BEE]/70 focus-visible:border-[var(--accent-primary)] focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] outline-none transition-all duration-300 cursor-pointer shadow-lg shadow-black/50"
               >
                 {/* Clean Photo Image - No text or title overlay */}
                 <img
                   src={src}
-                  alt=""
+                  alt={`Campus workshop and community moment ${(pIdx % ABOUT_GALLERY_IMAGES.length) + 1}`}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500"
@@ -520,40 +529,56 @@ export const AboutPage: React.FC = () => {
       {/* 7. GitHub & Open Source Activity */}
       <GitHubActivity />
 
-      {/* 8. Bottom Collaboration CTA */}
-      <section className="py-20 bg-[#111111] relative">
+      {/* 8. Architectural Decisions & System Tradeoffs */}
+      <section id="architecture" className="py-20 bg-[#111111] relative">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
-          <div className="p-8 sm:p-12 rounded-3xl bg-[#161616] border border-[#262626] shadow-xl shadow-black/60 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#9D6BEE]/10 border border-[#9D6BEE]/25 text-[#A87BF5] text-xs font-mono font-semibold uppercase tracking-wider mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#9D6BEE]" />
-                Collaboration
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#9D6BEE]/10 border border-[#9D6BEE]/25 text-[#A87BF5] text-xs font-mono font-semibold uppercase tracking-wider mb-4">
+                <Cpu className="w-3.5 h-3.5 text-[#9D6BEE]" />
+                Engineering Decisions
               </div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#FFFFFF] tracking-tight">
-                Interested in Working Together?
-              </h3>
-              <p className="text-[#A0A0A0] text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
-                Currently open for Software Engineering Internships (Summer 2026) and high-impact full-stack / AI engineering roles.
-              </p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#FFFFFF] tracking-tight">
+                Architecture &amp; Tradeoffs
+              </h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3.5 text-xs font-semibold shrink-0">
-              <Link
-                to="/work"
-                className="px-6 py-3.5 rounded-full text-xs font-semibold text-[#111111] bg-[var(--accent-primary)] border border-[var(--accent-primary)] hover:bg-[#FFFFFF] hover:text-[#111111] hover:border-[#FFFFFF] transition-all flex items-center gap-2 cursor-pointer shadow-md"
-              >
-                <span>Explore Projects</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+            <Link
+              to="/work"
+              className="px-6 py-3 rounded-full text-xs font-semibold text-[#111111] bg-[var(--accent-primary)] border border-[var(--accent-primary)] hover:bg-[#FFFFFF] hover:text-[#111111] hover:border-[#FFFFFF] transition-all flex items-center gap-2 cursor-pointer shadow-md self-start md:self-auto shrink-0"
+            >
+              <span>Explore Case Studies</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
 
-              <Link
-                to="/contact"
-                className="px-6 py-3.5 rounded-full text-xs font-semibold text-[#FFFFFF] bg-[#181818] border border-[#262626] hover:border-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-[#111111] transition-all flex items-center gap-2 cursor-pointer shadow-sm"
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {ARCHITECTURE_DECISIONS.map((item) => (
+              <div
+                key={item.id}
+                className="p-6 rounded-3xl bg-[#161616] border border-[#262626] hover:border-[#9D6BEE]/40 transition-all duration-300 shadow-xl shadow-black/40 flex flex-col justify-between group"
               >
-                <span>Get in Touch</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
+                <div>
+                  <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#262626]">
+                    <span className="text-xs font-mono font-semibold text-[#A87BF5] uppercase">
+                      {item.project}
+                    </span>
+                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-[#181818] border border-[#262626] text-[#A0A0A0]">
+                      {item.badge}
+                    </span>
+                  </div>
+                  <h3 className="text-base sm:text-lg font-bold text-[#FFFFFF] group-hover:text-[#A87BF5] transition-colors mb-3">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[#A0A0A0] leading-relaxed mb-3">
+                    <strong className="text-[#E0E0E0]">Decision:</strong> {item.decision}
+                  </p>
+                </div>
+                <div className="pt-3 border-t border-[#262626] text-[11px] font-mono text-emerald-400">
+                  Impact: {item.impact}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

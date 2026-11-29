@@ -33,7 +33,22 @@ const AnimatedRoutes: React.FC = () => {
 };
 
 export const App: React.FC = () => {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(() => {
+    try {
+      return sessionStorage.getItem('parth_portfolio_booted') !== 'true';
+    } catch {
+      return true;
+    }
+  });
+
+  const handleLoadingComplete = () => {
+    setIsLoading(false);
+    try {
+      sessionStorage.setItem('parth_portfolio_booted', 'true');
+    } catch {
+      // sessionStorage may be disabled
+    }
+  };
 
   // Listen for replay boot sequence event from Command Palette
   useEffect(() => {
@@ -47,7 +62,7 @@ export const App: React.FC = () => {
       <BrowserRouter>
         <AnimatePresence mode="wait">
           {isLoading && (
-            <LoadingScreen onComplete={() => setIsLoading(false)} />
+            <LoadingScreen onComplete={handleLoadingComplete} />
           )}
         </AnimatePresence>
 

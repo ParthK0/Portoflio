@@ -465,6 +465,7 @@ export const TechStackGlobe: React.FC = () => {
       ly = e.clientY;
       lt = now;
     };
+    
 
     const onPointerUp = () => {
       dragging = false;
@@ -577,13 +578,22 @@ export const TechStackGlobe: React.FC = () => {
           return (
             <div
               key={cat.title}
+              role="button"
+              tabIndex={0}
+              aria-label={`Inspect ${cat.title} skills`}
               ref={(el) => {
                 itemRefs.current[i] = el;
               }}
               onMouseEnter={() => handleEnter(i)}
               onMouseLeave={handleLeave}
               onClick={(e) => handleItemClick(e, i)}
-              className={`globe-item absolute left-0 top-0 whitespace-nowrap cursor-pointer font-extrabold tracking-tight text-[clamp(15px,2vw,26px)] leading-none px-0.5 py-0 transition-[color,text-shadow,filter] duration-150 select-none ${
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleItemClick(e as unknown as React.MouseEvent, i);
+                }
+              }}
+              className={`globe-item absolute left-0 top-0 whitespace-nowrap cursor-pointer font-extrabold tracking-tight text-[clamp(15px,2vw,26px)] leading-none px-0.5 py-0 transition-[color,text-shadow,filter] duration-150 select-none outline-none focus-visible:ring-2 focus-visible:ring-white rounded-md ${
                 isItemActive ? 'globe-item-active' : ''
               } ${isDim ? 'globe-item-dim' : ''}`}
               style={{

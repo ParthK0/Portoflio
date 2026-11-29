@@ -28,6 +28,10 @@ const MARQUEE_ITEMS = [
 export const Hero: React.FC = () => {
   const { currentTheme } = useTheme();
   const accentColor = currentTheme.primary || '#b380f7';
+  const isBrightTheme = ['yellow', 'lightblue'].includes(currentTheme?.id || '');
+  const sheetSubtleHeadingColor = isBrightTheme ? 'text-[#101010]/85' : 'text-white/95';
+  const sheetTaglineColor = isBrightTheme ? 'text-[#101010]' : 'text-[#EEECE6]';
+  const sheetDividerColor = isBrightTheme ? 'bg-[#101010]/40' : 'bg-[#EEECE6]/60';
 
   // Refs for DOM and Canvas elements
   const mainTrackRef = useRef<HTMLDivElement>(null);
@@ -270,12 +274,13 @@ export const Hero: React.FC = () => {
     let orb = 0;
     let sh = 0;
     let lt = 0;
-    const lab: string[][] = ['', ''] as unknown as string[][];
+    const lab: [string, string][] = [['', ''], ['', '']];
     const t0 = performance.now();
     let animId: number;
 
     const render = (now: number) => {
       if (!isHeroVisible) {
+        if (cursorRef.current) cursorRef.current.style.opacity = '0';
         animId = requestAnimationFrame(render);
         return;
       }
@@ -287,10 +292,13 @@ export const Hero: React.FC = () => {
       const px = mouseRef.current.px;
       const py = mouseRef.current.py;
 
-      // Fade out fixed orbital canvas when scrolling past hero stage
+      // Fade out fixed orbital canvas and custom cursor when scrolling past hero stage
       const canvasFade = 1 - clamp((p - 0.9) / 0.1, 0, 1);
       cv.style.opacity = `${canvasFade}`;
       cv.style.visibility = canvasFade <= 0.01 ? 'hidden' : 'visible';
+      if (cursorRef.current) {
+        cursorRef.current.style.opacity = canvasFade <= 0.01 ? '0' : '1';
+      }
 
       orb += ((orbitMode === 'orbit' ? 1 : 0) - orb) * 0.05;
       sh += ((isSheetOver ? 1 : 0) - sh) * 0.1;
@@ -656,7 +664,7 @@ export const Hero: React.FC = () => {
               </div>
 
               {/* Center Column: ABOUT ME (top-aligned to match Left and Right) */}
-              <div className="order-1 md:order-2 text-center font-outfit font-bold text-[clamp(18px,1.8vw,24px)] tracking-[0.35em] text-white/95 uppercase pt-2 md:pt-3.5 lg:pt-4 whitespace-nowrap select-none">
+              <div className={`order-1 md:order-2 text-center font-outfit font-bold text-[clamp(18px,1.8vw,24px)] tracking-[0.35em] ${sheetSubtleHeadingColor} uppercase pt-2 md:pt-3.5 lg:pt-4 whitespace-nowrap select-none`}>
                 ABOUT ME
               </div>
 
@@ -691,13 +699,13 @@ export const Hero: React.FC = () => {
             <div
               id="big"
               ref={bigTextRef}
-              className="absolute left-6 sm:left-16 right-6 sm:right-16 bottom-[5vh] sm:bottom-[7vh] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-[2vw] font-outfit text-[#EEECE6]"
+              className={`relative md:absolute mt-6 md:mt-0 left-0 md:left-6 sm:md:left-16 right-0 md:right-6 sm:md:right-16 md:bottom-[5vh] sm:md:bottom-[7vh] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-[2vw] font-outfit ${sheetTaglineColor}`}
             >
               <span className="font-extrabold text-[clamp(28px,5vw,94px)] leading-none">
                 Built to <span className="underline-anim">understand</span>
               </span>
-              <hr className="flex-1 border-0 h-[1px] bg-[#EEECE6]/60 hidden sm:block" />
-              <small className="font-outfit font-semibold text-[clamp(12px,1.15vw,18px)] text-[#EEECE6]/90 whitespace-nowrap">
+              <hr className={`flex-1 border-0 h-[1px] ${sheetDividerColor} hidden sm:block`} />
+              <small className="font-outfit font-semibold text-[clamp(12px,1.15vw,18px)] opacity-90 whitespace-nowrap">
                 curious by nature. engineering by choice.
               </small>
             </div>

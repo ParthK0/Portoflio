@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { X, ExternalLink, Github, CheckCircle2, ArrowRight, Image as ImageIcon } from 'lucide-react';
 import { Project } from '../types';
 
@@ -294,7 +295,15 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
         {/* Modal Footer CTAs */}
         <div className="pt-5 mt-5 border-t border-[#262626] flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to={`/work/${project.id === 'reconcraft' ? 'reconpilot' : project.id === 'skt' ? 'shree-krishna-transport' : project.id}`}
+              onClick={onClose}
+              className="px-5 py-2.5 rounded-xl bg-[#FFFFFF] text-[#111111] font-bold text-xs hover:bg-neutral-200 transition-colors flex items-center gap-1.5"
+            >
+              <span>Read Full Case Study</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
