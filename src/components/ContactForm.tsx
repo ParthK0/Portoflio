@@ -122,7 +122,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ showHeader = false }) 
           {/* Quick Resume Buttons */}
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
             <a
-              href="/Parth_Khowal_Resume.pdf"
+              href="/Parth_Khowal_Resume_Standard.pdf"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => sound.playClick(600, 0.04)}
@@ -134,8 +134,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({ showHeader = false }) 
               <ArrowUpRight className="w-3.5 h-3.5 text-black/70 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </a>
             <a
-              href="/Parth_Khowal_Resume.pdf"
-              download="Parth_Khowal_Resume.pdf"
+              href="/Parth_Khowal_Resume_Standard.pdf"
+              download="Parth_Khowal_Resume_Standard.pdf"
               onClick={() => sound.playClick(750, 0.04)}
               className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#141414] hover:bg-[#1f1f1f] border border-white/10 hover:border-white/30 text-white text-xs font-medium transition-all duration-200 cursor-pointer"
               title="Download PDF directly"

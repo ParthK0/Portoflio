@@ -24,7 +24,7 @@ export const PERSONAL_INFO = {
   leetcode: "https://leetcode.com/u/pk1662005/",
   leetcodeUsername: "pk1662005",
   linkedin: "https://linkedin.com/in/parth-khowal-a37903294",
-  resume: "/Parth_Khowal_Resume.pdf",
+  resume: "/Parth_Khowal_Resume_Standard.pdf",
   bio: "B.Tech AI & Data Science scholar @ Galgotias University (8.93 CGPA). International Maths Olympiad Bronze Medallist. Full-Stack Developer Intern @ MSKard. 600+ LeetCode problems solved (~1600 rating). Focused on clean architecture, high precision deterministic pipelines, and resilient production systems.",
   heroStats: [
     { label: "LeetCode Solved (Active Streak)", value: "697+", highlight: "cyan" },

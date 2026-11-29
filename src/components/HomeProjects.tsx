@@ -171,6 +171,12 @@ const EDITORIAL_PROJECTS: EditorialProjectCard[] = [
   },
 ];
 
+function getCaseStudyPath(id: string): string {
+  if (id === 'reconcraft') return '/work/reconpilot';
+  if (id === 'skt') return '/work/shree-krishna-transport';
+  return `/work/${id}`;
+}
+
 export const HomeProjects: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const { currentTheme } = useTheme();
@@ -208,8 +214,41 @@ export const HomeProjects: React.FC = () => {
           </Link>
         </div>
 
-        {/* Top 5 Project Cards Layered Stacking Over-Scrolling Deck */}
-        <div className="relative pb-4 sm:pb-6">
+        {/* Mobile View: Work-page card representation (mobile only) */}
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-10 pb-8 md:hidden list-none m-0 p-0">
+          {EDITORIAL_PROJECTS.map((item) => (
+            <li key={item.id}>
+              <Link
+                to={getCaseStudyPath(item.id)}
+                className="grid grid-cols-[1fr_auto] items-start gap-x-4 gap-y-3.5 group focus-visible:outline-2 focus-visible:outline-black focus-visible:outline-offset-4 rounded-2xl"
+              >
+                <span className="col-span-full relative block aspect-[4/3] rounded-[20px] border-[1.5px] border-black bg-[#000000] overflow-hidden shadow-xl">
+                  <img
+                    src={item.coverImage}
+                    alt={`${item.name} preview`}
+                    className="absolute inset-[5px] w-[calc(100%-10px)] h-[calc(100%-10px)] object-cover object-top rounded-[15px] group-hover:scale-[1.02] transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </span>
+                <span className="text-[clamp(26px,7vw,34px)] font-bold tracking-[-0.03em] leading-[1.05] text-[#000000] font-headline">
+                  {item.name}
+                </span>
+                <span
+                  className="self-center text-[22px] font-bold text-[#000000]"
+                  aria-hidden="true"
+                >
+                  ↗
+                </span>
+                <span className="col-span-full -mt-1.5 text-[15px] text-black/80 font-medium leading-snug">
+                  {item.projectType}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        {/* Desktop View: Top 5 Project Cards Layered Stacking Over-Scrolling Deck */}
+        <div className="hidden md:block relative pb-4 sm:pb-6">
           {EDITORIAL_PROJECTS.map((item, index) => {
             const originalProject = PROJECTS.find((p) => p.id === item.id);
 
@@ -331,7 +370,7 @@ export const HomeProjects: React.FC = () => {
                       </button>
 
                       <Link
-                        to={`/work/${item.id === 'reconcraft' ? 'reconpilot' : item.id === 'skt' ? 'shree-krishna-transport' : item.id}`}
+                        to={getCaseStudyPath(item.id)}
                         className="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-neutral-900 border border-neutral-700 text-white rounded-lg hover:border-[var(--accent-primary)] hover:text-[var(--accent-light)] transition-colors flex items-center gap-1.5"
                       >
                         <span>Case Study</span>

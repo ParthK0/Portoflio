@@ -147,7 +147,7 @@ export const CommandPalette: React.FC = () => {
       perform: () => {
         setIsOpen(false);
         sound.playClick(650, 0.04);
-        window.open('/Parth_Khowal_Resume.pdf', '_blank', 'noopener,noreferrer');
+        window.open('/Parth_Khowal_Resume_Standard.pdf', '_blank', 'noopener,noreferrer');
       },
     },
     {
