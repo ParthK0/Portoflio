@@ -254,14 +254,16 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ slug: propSlug }) 
         "Visual",
         <div className="h-gallery" key="gallery">
           {p.gallery.map((img, j) => (
-            <div
-              className={`h-gallery-item ${heroImg === img ? "active" : ""}`}
+            <button
+              type="button"
+              className="h-gallery-item text-left p-0"
               key={j}
               onClick={() => setActiveLightboxIndex(j)}
+              aria-label={`Inspect ${p.title} visual ${j + 1}`}
               title="Click to inspect visual"
             >
               <img src={img} alt={`${p.title} view ${j + 1}`} loading="lazy" />
-            </div>
+            </button>
           ))}
         </div>,
       ]);

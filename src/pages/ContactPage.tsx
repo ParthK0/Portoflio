@@ -16,7 +16,8 @@ import {
   ExternalLink,
   Globe,
   Loader2,
-  AlertCircle
+  AlertCircle,
+  Code2
 } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import { PERSONAL_INFO } from '../data/portfolioData';
@@ -103,7 +104,7 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#080808] text-[#FFFFFF] select-none flex flex-col">
+    <div className="min-h-screen bg-[#080808] text-[#FFFFFF] flex flex-col">
 
       {/* ═══════════════════════════════════════════════════════
           AMBIENT BACKGROUND GLOW
@@ -247,7 +248,29 @@ export const ContactPage: React.FC = () => {
                 <div className="flex-1 min-w-0">
                   <div className="text-xs font-medium text-[#888888] mb-0.5">GitHub</div>
                   <div className="text-sm font-semibold text-white group-hover:underline truncate">
-                    github.com/ParthK0
+                    github.com/{PERSONAL_INFO.githubUsername}
+                  </div>
+                </div>
+                <ExternalLink className="w-4 h-4 text-white/30 group-hover:text-white/60 transition-colors shrink-0" />
+              </a>
+
+              {/* LeetCode Card */}
+              <a
+                href={PERSONAL_INFO.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 p-4 rounded-2xl bg-[#111111] border border-white/[0.07] hover:border-white/20 transition-all group shadow-lg"
+              >
+                <div
+                  className="w-11 h-11 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110 shrink-0"
+                  style={{ backgroundColor: `${accentColor}15`, color: accentColor }}
+                >
+                  <Code2 className="w-5 h-5" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="text-xs font-medium text-[#888888] mb-0.5">LeetCode</div>
+                  <div className="text-sm font-semibold text-white group-hover:underline truncate">
+                    leetcode.com/u/{PERSONAL_INFO.leetcodeUsername}
                   </div>
                 </div>
                 <ExternalLink className="w-4 h-4 text-white/30 group-hover:text-white/60 transition-colors shrink-0" />
@@ -269,7 +292,7 @@ export const ContactPage: React.FC = () => {
                 <div className="flex-1 min-w-0">
                   <div className="text-xs font-medium text-[#888888] mb-0.5">LinkedIn</div>
                   <div className="text-sm font-semibold text-white group-hover:underline truncate">
-                    linkedin.com/in/parth-khowal
+                    Parth Khowal
                   </div>
                 </div>
                 <ExternalLink className="w-4 h-4 text-white/30 group-hover:text-white/60 transition-colors shrink-0" />
@@ -311,7 +334,7 @@ export const ContactPage: React.FC = () => {
                   />
                 </div>
                 <p className="text-xs text-[#888888] mb-5">
-                  Dispatched directly to my primary inbox. All fields are required.
+                  Dispatched directly to my primary inbox. Name, email, and message are required; subject is optional.
                 </p>
 
                 {/* Form */}
@@ -323,14 +346,15 @@ export const ContactPage: React.FC = () => {
                   {/* Name & Email Row */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-medium text-[#A0A0A0] mb-1.5">Your Name</label>
+                      <label htmlFor="contact-name" className="block text-xs font-medium text-[#A0A0A0] mb-1.5">Your Name</label>
                       <input
+                        id="contact-name"
                         type="text"
                         name="name"
                         required
                         disabled={status === 'sending'}
                         placeholder="Sarah Connor"
-                        className="w-full px-4 py-3 rounded-xl bg-[#151515] border border-white/[0.08] text-white placeholder-[#444444] text-sm focus:outline-none transition-all duration-200 disabled:opacity-50"
+                        className="w-full px-4 py-3 rounded-xl bg-[#151515] border border-white/[0.08] text-white placeholder-[#737373] text-sm focus:outline-none transition-all duration-200 disabled:opacity-50"
                         onFocus={(e) => {
                           e.currentTarget.style.borderColor = accentColor;
                           e.currentTarget.style.boxShadow = `0 0 0 3px ${accentColor}15`;
@@ -342,14 +366,15 @@ export const ContactPage: React.FC = () => {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-[#A0A0A0] mb-1.5">Email Address</label>
+                      <label htmlFor="contact-email" className="block text-xs font-medium text-[#A0A0A0] mb-1.5">Email Address</label>
                       <input
+                        id="contact-email"
                         type="email"
                         name="email"
                         required
                         disabled={status === 'sending'}
                         placeholder="sarah@example.com"
-                        className="w-full px-4 py-3 rounded-xl bg-[#151515] border border-white/[0.08] text-white placeholder-[#444444] text-sm focus:outline-none transition-all duration-200 disabled:opacity-50"
+                        className="w-full px-4 py-3 rounded-xl bg-[#151515] border border-white/[0.08] text-white placeholder-[#737373] text-sm focus:outline-none transition-all duration-200 disabled:opacity-50"
                         onFocus={(e) => {
                           e.currentTarget.style.borderColor = accentColor;
                           e.currentTarget.style.boxShadow = `0 0 0 3px ${accentColor}15`;
@@ -364,13 +389,16 @@ export const ContactPage: React.FC = () => {
 
                   {/* Subject line */}
                   <div>
-                    <label className="block text-xs font-medium text-[#A0A0A0] mb-1.5">Subject</label>
+                    <label htmlFor="contact-subject" className="block text-xs font-medium text-[#A0A0A0] mb-1.5">
+                      Subject <span className="text-[#737373]">(Optional)</span>
+                    </label>
                     <input
+                      id="contact-subject"
                       type="text"
                       name="subject"
                       disabled={status === 'sending'}
                       placeholder="Project collaboration, opportunity..."
-                      className="w-full px-4 py-3 rounded-xl bg-[#151515] border border-white/[0.08] text-white placeholder-[#444444] text-sm focus:outline-none transition-all duration-200 disabled:opacity-50"
+                      className="w-full px-4 py-3 rounded-xl bg-[#151515] border border-white/[0.08] text-white placeholder-[#737373] text-sm focus:outline-none transition-all duration-200 disabled:opacity-50"
                       onFocus={(e) => {
                         e.currentTarget.style.borderColor = accentColor;
                         e.currentTarget.style.boxShadow = `0 0 0 3px ${accentColor}15`;
@@ -384,14 +412,15 @@ export const ContactPage: React.FC = () => {
 
                   {/* Message */}
                   <div className="flex-1 flex flex-col">
-                    <label className="block text-xs font-medium text-[#A0A0A0] mb-1.5">Message</label>
+                    <label htmlFor="contact-message" className="block text-xs font-medium text-[#A0A0A0] mb-1.5">Message</label>
                     <textarea
+                      id="contact-message"
                       name="message"
                       required
                       rows={6}
                       disabled={status === 'sending'}
                       placeholder="Hi Parth, I'd like to discuss an opportunity..."
-                      className="w-full px-4 py-3 rounded-xl bg-[#151515] border border-white/[0.08] text-white placeholder-[#444444] text-sm focus:outline-none transition-all duration-200 resize-none flex-1 min-h-[140px] disabled:opacity-50"
+                      className="w-full px-4 py-3 rounded-xl bg-[#151515] border border-white/[0.08] text-white placeholder-[#737373] text-sm focus:outline-none transition-all duration-200 resize-none flex-1 min-h-[140px] disabled:opacity-50"
                       onFocus={(e) => {
                         e.currentTarget.style.borderColor = accentColor;
                         e.currentTarget.style.boxShadow = `0 0 0 3px ${accentColor}15`;

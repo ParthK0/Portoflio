@@ -61,18 +61,18 @@ export const Navbar: React.FC = () => {
             <Copyright className="w-4 h-4" />
           </div>
 
-          <div className="relative ms-2.5 flex items-center overflow-hidden whitespace-nowrap text-sm font-semibold tracking-tight transition-all duration-500 group-hover:pe-10">
-            <span className="transition-transform duration-500 text-[#A0A0A0] group-hover:-translate-x-full">
-              Code by
+          <div className="relative ms-2.5 flex items-center overflow-hidden whitespace-nowrap text-sm font-semibold tracking-tight">
+            <span className="inline-block transition-all duration-500 text-[#A0A0A0] max-w-[60px] opacity-100 group-hover:max-w-0 group-hover:opacity-0 overflow-hidden">
+              Code by&nbsp;
             </span>
             <span
-              className="ps-1.5 transition-transform duration-500 text-[var(--accent-primary)] group-hover:-translate-x-12"
+              className="transition-colors duration-300 text-[var(--accent-primary)]"
               style={{ color: currentTheme.primary }}
             >
               Parth
             </span>
             <span
-              className="absolute left-[92px] ps-1 transition-transform duration-500 text-[var(--accent-primary)] group-hover:-translate-x-12"
+              className="inline-block transition-all duration-500 text-[var(--accent-primary)] max-w-0 opacity-0 group-hover:max-w-[72px] group-hover:opacity-100 group-hover:ps-1 overflow-hidden"
               style={{ color: currentTheme.primary }}
             >
               Khowal

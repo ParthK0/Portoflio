@@ -78,9 +78,19 @@ export const GitHubActivity: React.FC = () => {
               </div>
 
               {/* Dynamic Live Status Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-mono font-medium">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Live Sync • @{gitData.username}</span>
+              <div
+                className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium border ${
+                  gitData.isLive
+                    ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-400'
+                    : 'bg-[#181818] border-[#262626] text-[#A0A0A0]'
+                }`}
+              >
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    gitData.isLive ? 'bg-emerald-400 animate-pulse' : 'bg-[#707070]'
+                  }`}
+                />
+                <span>{gitData.isLive ? 'Live Sync' : 'Verified Baseline'} • @{gitData.username}</span>
               </div>
             </div>
 
@@ -186,8 +196,14 @@ export const GitHubActivity: React.FC = () => {
                   Live GitHub Contribution Streak
                 </span>
               </div>
-              <span className="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                Direct Sync
+              <span
+                className={`text-[11px] font-mono px-2 py-0.5 rounded border ${
+                  gitData.isLive
+                    ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
+                    : 'text-[#A0A0A0] bg-[#181818] border-[#262626]'
+                }`}
+              >
+                {gitData.isLive ? 'Direct Sync' : 'Cached Snapshot'}
               </span>
             </div>
 

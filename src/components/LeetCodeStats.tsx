@@ -56,9 +56,19 @@ export const LeetCodeStats: React.FC = () => {
               </div>
 
               {/* Dynamic Live Status Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-mono font-medium">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Live Sync • @{stats.username}</span>
+              <div
+                className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium border ${
+                  stats.isLive
+                    ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-400'
+                    : 'bg-[#181818] border-[#262626] text-[#A0A0A0]'
+                }`}
+              >
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    stats.isLive ? 'bg-emerald-400 animate-pulse' : 'bg-[#707070]'
+                  }`}
+                />
+                <span>{stats.isLive ? 'Live Sync' : 'Verified Baseline'} • @{stats.username}</span>
               </div>
             </div>
 

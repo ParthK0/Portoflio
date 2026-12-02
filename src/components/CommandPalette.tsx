@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Search, Command, ArrowRight, Palette, Volume2, VolumeX, Mail, Github, Linkedin, Check, X, Terminal, FileText, Code2 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { PERSONAL_INFO } from '../data/portfolioData';
@@ -20,7 +21,10 @@ export const CommandPalette: React.FC = () => {
   const [soundActive, setSoundActive] = useState(sound.isEnabled());
   const [copiedEmail, setCopiedEmail] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const { currentTheme, cycleTheme, setThemeById, themes } = useTheme();
+  const navigate = useNavigate();
+  const location = useLocation();
 
   // Keyboard shortcut listener: Cmd+K or Ctrl+K
   useEffect(() => {
@@ -42,16 +46,65 @@ export const CommandPalette: React.FC = () => {
 
   useEffect(() => {
     if (isOpen) {
+      document.body.style.overflow = 'hidden';
       setTimeout(() => inputRef.current?.focus(), 50);
       setSelectedIndex(0);
+    } else {
+      document.body.style.overflow = '';
     }
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [isOpen]);
 
-  const scrollTo = (id: string) => {
+  useEffect(() => {
+    if (isOpen && itemRefs.current[selectedIndex]) {
+      itemRefs.current[selectedIndex]?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [selectedIndex, isOpen]);
+
+  const navigateAndScroll = (targetPath: string, targetId?: string) => {
     setIsOpen(false);
-    const elem = document.getElementById(id);
-    if (elem) {
-      elem.scrollIntoView({ behavior: 'smooth' });
+
+    const performScroll = (): boolean => {
+      if (!targetId || targetId === 'hero') {
+        if (targetId === 'hero' && !document.getElementById('hero')) return false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return true;
+      }
+
+      if (targetId === 'sheet') {
+        const heroTrack = document.getElementById('hero');
+        if (!heroTrack) return false;
+        const maxScroll = Math.max(0, heroTrack.offsetHeight - window.innerHeight);
+        // Scroll to ~88% of the hero track so the rising ABOUT ME curtain and all copy are fully revealed
+        window.scrollTo({
+          top: heroTrack.offsetTop + maxScroll * 0.88,
+          behavior: 'smooth',
+        });
+        return true;
+      }
+
+      const elem = document.getElementById(targetId);
+      if (elem) {
+        elem.scrollIntoView({ behavior: 'smooth' });
+        return true;
+      }
+      return false;
+    };
+
+    if (location.pathname !== targetPath) {
+      navigate(targetPath);
+      if (!targetId) return;
+      let attempts = 0;
+      const tryScroll = () => {
+        if (performScroll() || attempts >= 20) return;
+        attempts += 1;
+        setTimeout(tryScroll, 50);
+      };
+      setTimeout(tryScroll, 180);
+    } else {
+      performScroll();
     }
   };
 
@@ -78,7 +131,7 @@ export const CommandPalette: React.FC = () => {
       label: 'Home // Hero Section',
       detail: 'Orbit system, portrait parallax & 3D stack',
       icon: <ArrowRight className="w-4 h-4" />,
-      perform: () => scrollTo('hero'),
+      perform: () => navigateAndScroll('/', 'hero'),
     },
     {
       id: 'nav-about',
@@ -86,15 +139,15 @@ export const CommandPalette: React.FC = () => {
       label: 'About // Engineering Manifesto',
       detail: 'Core doctrine, tenets & about me',
       icon: <ArrowRight className="w-4 h-4" />,
-      perform: () => scrollTo('sheet'),
+      perform: () => navigateAndScroll('/', 'sheet'),
     },
     {
       id: 'nav-stack',
       category: 'Navigation',
-      label: 'Tech Stack // 3D Interactive Cylinder',
-      detail: 'Core technologies & rotating 3D orbit',
+      label: 'Tech Stack // 3D Interactive Globe',
+      detail: 'Core technologies & interactive 3D globe',
       icon: <ArrowRight className="w-4 h-4" />,
-      perform: () => scrollTo('orbit'),
+      perform: () => navigateAndScroll('/', 'orbit'),
     },
     {
       id: 'nav-exp',
@@ -102,7 +155,7 @@ export const CommandPalette: React.FC = () => {
       label: 'Experience // Career Timeline',
       detail: 'Internships, milestones & roles',
       icon: <ArrowRight className="w-4 h-4" />,
-      perform: () => scrollTo('experience'),
+      perform: () => navigateAndScroll('/', 'experience'),
     },
     {
       id: 'nav-projects',
@@ -110,15 +163,31 @@ export const CommandPalette: React.FC = () => {
       label: 'Featured Projects // Deep Dives',
       detail: 'PROBE, ReconCraft, Shree Krishna, AetherFace',
       icon: <ArrowRight className="w-4 h-4" />,
-      perform: () => scrollTo('projects'),
+      perform: () => navigateAndScroll('/', 'projects'),
+    },
+    {
+      id: 'nav-work-page',
+      category: 'Navigation',
+      label: 'Work Archive // All Case Studies',
+      detail: 'Browse all flagship & engineering projects',
+      icon: <ArrowRight className="w-4 h-4" />,
+      perform: () => navigateAndScroll('/work'),
+    },
+    {
+      id: 'nav-about-page',
+      category: 'Navigation',
+      label: 'About Page // Education, LeetCode & GitHub',
+      detail: 'Credentials, leadership, stats & architecture',
+      icon: <ArrowRight className="w-4 h-4" />,
+      perform: () => navigateAndScroll('/about'),
     },
     {
       id: 'nav-contact',
       category: 'Navigation',
-      label: 'Contact // Transmission Channel',
+      label: 'Contact // Send a Message',
       detail: 'Direct message, socials & availability',
       icon: <ArrowRight className="w-4 h-4" />,
-      perform: () => scrollTo('contact'),
+      perform: () => navigateAndScroll('/contact'),
     },
     // Theme Color Swatches
     ...themes.map((t) => ({
@@ -326,14 +395,18 @@ export const CommandPalette: React.FC = () => {
                 filteredItems.map((item, idx) => {
                   const isSelected = idx === selectedIndex;
                   return (
-                    <div
+                    <button
+                      type="button"
                       key={item.id}
+                      ref={(el) => {
+                        itemRefs.current[idx] = el;
+                      }}
                       onClick={() => {
                         sound.playClick(880, 0.03);
                         item.perform();
                       }}
                       onMouseEnter={() => setSelectedIndex(idx)}
-                      className={`flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer transition-colors ${
+                      className={`w-full text-left flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer transition-colors ${
                         isSelected
                           ? 'bg-[#202020] text-[#FFFFFF]'
                           : 'text-[#AAAAAA] hover:bg-[#181818]'
@@ -353,10 +426,10 @@ export const CommandPalette: React.FC = () => {
                           )}
                         </div>
                       </div>
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-[#101010] text-[#666666] border border-[#222222]">
+                      <span className="text-[10px] px-2 py-0.5 rounded bg-[#101010] text-[#666666] border border-[#222222] shrink-0">
                         {item.category}
                       </span>
-                    </div>
+                    </button>
                   );
                 })
               )}

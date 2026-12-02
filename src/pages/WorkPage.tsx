@@ -4,7 +4,6 @@ import { WorkSection } from '../components/WorkSection';
 export const WorkPage: React.FC = () => {
   useEffect(() => {
     document.title = "Work | Code by Parth";
-    window.scrollTo(0, 0);
   }, []);
 
   return (

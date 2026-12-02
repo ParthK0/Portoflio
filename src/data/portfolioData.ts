@@ -15,7 +15,7 @@ import {
 export const PERSONAL_INFO = {
   name: "Parth Khowal",
   title: "Software Engineer & Full-Stack Developer",
-  statusBadge: "Open for Summer 2026 Software Engineering Internships",
+  statusBadge: "Open for 2027 Software Engineering Roles & Internships",
   location: "Greater Noida, Uttar Pradesh, India (Open to Remote / Relocation)",
   email: "parthkhowal222@gmail.com",
   phone: "+91 8079086274",
@@ -25,7 +25,7 @@ export const PERSONAL_INFO = {
   leetcodeUsername: "pk1662005",
   linkedin: "https://linkedin.com/in/parth-khowal-a37903294",
   resume: "/Parth_Khowal_Resume_Standard.pdf",
-  bio: "B.Tech AI & Data Science scholar @ Galgotias University (8.93 CGPA). International Maths Olympiad Bronze Medallist. Full-Stack Developer Intern @ MSKard. 600+ LeetCode problems solved (~1600 rating). Focused on clean architecture, high precision deterministic pipelines, and resilient production systems.",
+  bio: "B.Tech AI & Data Science scholar @ Galgotias University (8.93 CGPA). International Maths Olympiad Bronze Medallist. Full-Stack Developer Intern @ MSKard. 697+ LeetCode problems solved (~1503 contest rating). Focused on clean architecture, high precision deterministic pipelines, and resilient production systems.",
   heroStats: [
     { label: "LeetCode Solved (Active Streak)", value: "697+", highlight: "cyan" },
     { label: "Reconciliation Precision (101 Tests)", value: "100%", highlight: "emerald" },
@@ -62,8 +62,8 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     title: "Student, Problem Solver & Olympiad Medallist",
     period: "2024",
     subtitle: "Data Structures, Algorithms & Mathematical Foundations",
-    description: "Built foundational problem-solving discipline by mastering 600+ problems across LeetCode and competitive programming (~1600 rating). Awarded International Maths Olympiad Bronze Medal for analytical and quantitative excellence.",
-    tags: ["C++", "Java", "Python", "Data Structures", "Algorithms", "600+ LeetCode", "Maths Olympiad"]
+    description: "Built foundational problem-solving discipline by mastering 697+ problems across LeetCode and competitive programming (~1503 contest rating). Awarded International Maths Olympiad Bronze Medal for analytical and quantitative excellence.",
+    tags: ["C++", "Java", "Python", "Data Structures", "Algorithms", "697+ LeetCode", "Maths Olympiad"]
   },
   {
     id: "stage-2",
@@ -612,9 +612,9 @@ export const EDUCATION_ITEMS: EducationItem[] = [
 
 export const PROOF_METRICS: MetricProof[] = [
   {
-    value: "600+",
+    value: "697+",
     title: "LeetCode Problems",
-    description: "Consistent problem-solving across dynamic programming, trees, and graphs with ~1600 contest rating.",
+    description: "Consistent problem-solving across dynamic programming, trees, and graphs with ~1503 contest rating.",
     colorClass: "text-cyan-400"
   },
   {
@@ -651,13 +651,13 @@ export const PROOF_METRICS: MetricProof[] = [
 
 export const JOB_PREFERENCES: JobPreferences = {
   status: "Actively Interviewing",
-  statusBadge: "Available Summer 2026",
+  statusBadge: "Available 2027",
   seeking: [
-    "Summer 2026 Software Engineering Internships",
+    "2027 Software Engineering Internships & Full-Time Roles",
     "Full-Stack Engineering Roles (React 19 / Python / Java)",
     "AI Systems & Voice Agent Engineering"
   ],
-  noticePeriod: "Immediate Availability / Summer 2026",
+  noticePeriod: "Immediate Availability / 2027",
   locations: [
     "Delhi NCR, India",
     "Bengaluru, India",
@@ -694,8 +694,8 @@ export const INQUIRY_TYPES: InquiryType[] = [
     id: "internship",
     label: "Internship Offer",
     icon: "🚀",
-    subjectDefault: "[Internship] Summer 2026 Software Engineering Opportunity",
-    placeholder: "Hi Parth, our engineering team is hiring interns for Summer 2026 and we think your background in..."
+    subjectDefault: "[Internship] Software Engineering Opportunity",
+    placeholder: "Hi Parth, our engineering team is hiring software engineering interns and we think your background in..."
   },
   {
     id: "freelance",

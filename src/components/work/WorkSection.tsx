@@ -108,8 +108,16 @@ export const WorkSection: React.FC = () => {
       cy(e.clientY);
     };
 
+    const onScrollOrBlur = () => setHover(false);
+
     window.addEventListener("mousemove", move, { passive: true });
-    return () => window.removeEventListener("mousemove", move);
+    window.addEventListener("scroll", onScrollOrBlur, { passive: true });
+    window.addEventListener("blur", onScrollOrBlur);
+    return () => {
+      window.removeEventListener("mousemove", move);
+      window.removeEventListener("scroll", onScrollOrBlur);
+      window.removeEventListener("blur", onScrollOrBlur);
+    };
   }, []);
 
   const switchTab = (id: TabId) => {

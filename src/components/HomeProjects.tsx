@@ -185,7 +185,7 @@ export const HomeProjects: React.FC = () => {
     <section
       id="projects"
       data-section="featured-projects"
-      className="pt-14 pb-10 sm:pt-20 sm:pb-12 relative select-none transition-colors duration-500 text-[#101010]"
+      className="pt-14 pb-10 sm:pt-20 sm:pb-12 relative transition-colors duration-500 text-[#101010]"
       style={{
         backgroundColor: currentTheme.primary,
       }}
@@ -216,35 +216,55 @@ export const HomeProjects: React.FC = () => {
 
         {/* Mobile View: Work-page card representation (mobile only) */}
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-10 pb-8 md:hidden list-none m-0 p-0">
-          {EDITORIAL_PROJECTS.map((item) => (
-            <li key={item.id}>
-              <Link
-                to={getCaseStudyPath(item.id)}
-                className="grid grid-cols-[1fr_auto] items-start gap-x-4 gap-y-3.5 group focus-visible:outline-2 focus-visible:outline-black focus-visible:outline-offset-4 rounded-2xl"
-              >
-                <span className="col-span-full relative block aspect-[4/3] rounded-[20px] border-[1.5px] border-black bg-[#000000] overflow-hidden shadow-xl">
-                  <img
-                    src={item.coverImage}
-                    alt={`${item.name} preview`}
-                    className="absolute inset-[5px] w-[calc(100%-10px)] h-[calc(100%-10px)] object-cover object-top rounded-[15px] group-hover:scale-[1.02] transition-transform duration-300"
-                    loading="lazy"
-                  />
-                </span>
-                <span className="text-[clamp(26px,7vw,34px)] font-bold tracking-[-0.03em] leading-[1.05] text-[#000000] font-headline">
-                  {item.name}
-                </span>
-                <span
-                  className="self-center text-[22px] font-bold text-[#000000]"
-                  aria-hidden="true"
+          {EDITORIAL_PROJECTS.map((item) => {
+            const originalProject = PROJECTS.find((p) => p.id === item.id);
+            return (
+              <li key={item.id} className="flex flex-col gap-3">
+                <Link
+                  to={getCaseStudyPath(item.id)}
+                  className="grid grid-cols-[1fr_auto] items-start gap-x-4 gap-y-3 group focus-visible:outline-2 focus-visible:outline-black focus-visible:outline-offset-4 rounded-2xl"
                 >
-                  ↗
-                </span>
-                <span className="col-span-full -mt-1.5 text-[15px] text-black/80 font-medium leading-snug">
-                  {item.projectType}
-                </span>
-              </Link>
-            </li>
-          ))}
+                  <span className="col-span-full relative block aspect-[4/3] rounded-[20px] border-[1.5px] border-black bg-[#000000] overflow-hidden shadow-xl">
+                    <img
+                      src={item.coverImage}
+                      alt={`${item.name} preview`}
+                      className="absolute inset-[5px] w-[calc(100%-10px)] h-[calc(100%-10px)] object-cover object-top rounded-[15px] group-hover:scale-[1.02] transition-transform duration-300"
+                      loading="lazy"
+                    />
+                  </span>
+                  <span className="text-[clamp(24px,6.5vw,32px)] font-bold tracking-[-0.03em] leading-[1.05] text-[#000000] font-headline">
+                    {item.name}
+                  </span>
+                  <span
+                    className="self-center text-[22px] font-bold text-[#000000]"
+                    aria-hidden="true"
+                  >
+                    ↗
+                  </span>
+                  <span className="col-span-full -mt-1 text-[14px] text-black/80 font-medium leading-snug">
+                    {item.projectType}
+                  </span>
+                </Link>
+                <div className="flex items-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(originalProject || null)}
+                    className="px-3.5 py-2 bg-[#000000] text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-sm"
+                  >
+                    <Eye className="w-3.5 h-3.5" />
+                    <span>View System</span>
+                  </button>
+                  <Link
+                    to={getCaseStudyPath(item.id)}
+                    className="px-3.5 py-2 bg-black/10 hover:bg-black/20 border border-black/30 text-[#000000] rounded-lg text-xs font-semibold flex items-center gap-1.5"
+                  >
+                    <span>Case Study</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </li>
+            );
+          })}
         </ul>
 
         {/* Desktop View: Top 5 Project Cards Layered Stacking Over-Scrolling Deck */}
@@ -258,15 +278,15 @@ export const HomeProjects: React.FC = () => {
                 className={`sticky will-change-transform ${
                   index === EDITORIAL_PROJECTS.length - 1
                     ? 'mb-0'
-                    : 'mb-[20vh] sm:mb-[28vh]'
+                    : 'mb-[14vh] sm:mb-[20vh]'
                 }`}
                 style={{
-                  top: `calc(5rem + ${index * 14}px)`,
+                  top: `calc(4.5rem + ${index * 10}px)`,
                   zIndex: index + 10,
                 }}
               >
                 {/* Project Card: Clean Editorial Black & White Theme */}
-                <article className="p-5 sm:p-6 md:p-7 min-h-[500px] lg:min-h-[570px] bg-[#000000] text-white border-2 border-white/20 hover:border-white/50 rounded-2xl sm:rounded-3xl shadow-[0_-20px_50px_rgba(0,0,0,0.6),0_30px_60px_rgba(0,0,0,0.7)] transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center relative group overflow-hidden">
+                <article className="p-5 sm:p-6 min-h-[440px] lg:min-h-[470px] bg-[#000000] text-white border-2 border-white/20 hover:border-white/50 rounded-2xl sm:rounded-3xl shadow-[0_-20px_50px_rgba(0,0,0,0.6),0_30px_60px_rgba(0,0,0,0.7)] transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center relative group overflow-hidden">
                   {/* Subtle top edge highlight */}
                   <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent pointer-events-none" />
 
@@ -414,7 +434,7 @@ export const HomeProjects: React.FC = () => {
                           setSelectedProject(originalProject || null);
                         }
                       }}
-                      className="overflow-hidden rounded-xl sm:rounded-2xl border border-white/20 bg-black group/img cursor-pointer aspect-[16/10] max-h-[340px] shadow-2xl transition-all duration-300 hover:border-white/60 focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] outline-none"
+                      className="overflow-hidden rounded-xl sm:rounded-2xl border border-white/20 bg-black group/img cursor-pointer aspect-[16/10] max-h-[290px] shadow-2xl transition-all duration-300 hover:border-white/60 focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] outline-none"
                     >
                       <img
                         src={item.coverImage}

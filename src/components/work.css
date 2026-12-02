@@ -11,7 +11,7 @@
 }
 
 .work {
-  padding: clamp(64px, 10vw, 140px) clamp(20px, 6vw, 96px) 120px;
+  padding: clamp(96px, 11vw, 140px) clamp(20px, 6vw, 96px) 120px;
   min-height: 100vh;
 }
 
@@ -178,7 +178,7 @@
   position: fixed;
   left: 0;
   top: 0;
-  z-index: 50;
+  z-index: 40;
   width: min(34vw, 440px);
   aspect-ratio: 4/3;
   pointer-events: none;
@@ -224,7 +224,7 @@
   position: fixed;
   left: 0;
   top: 0;
-  z-index: 51;
+  z-index: 41;
   pointer-events: none;
 }
 
@@ -311,7 +311,7 @@
 }
 
 .h-hero {
-  padding: clamp(56px, 8vw, 110px) clamp(20px, 6vw, 96px) 40px;
+  padding: clamp(96px, 10vw, 120px) clamp(20px, 6vw, 96px) 40px;
   background: radial-gradient(70% 55% at 85% 0%, var(--c, #0f3d2e), transparent 70%);
 }
 

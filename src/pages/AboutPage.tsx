@@ -20,7 +20,6 @@ import {
   X,
   Cpu
 } from 'lucide-react';
-import { Experience } from '../components/Experience';
 import { LeetCodeStats } from '../components/LeetCodeStats';
 import { GitHubActivity } from '../components/GitHubActivity';
 import { PERSONAL_INFO, EDUCATION_ITEMS, CERTIFICATIONS, LEADERSHIP_ITEMS, ARCHITECTURE_DECISIONS } from '../data/portfolioData';
@@ -109,7 +108,7 @@ export const AboutPage: React.FC = () => {
                     I'm an undergraduate pursuing my <strong className="text-white">B.Tech in Artificial Intelligence &amp; Data Science</strong> at Galgotias University (8.93 CGPA). I'm passionate about building clean, performant, and resilient web applications and deterministic AI systems.
                   </p>
                   <p>
-                    My problem-solving journey began with competitive mathematics, where I was awarded the <strong className="text-white">International Mathematics Olympiad Bronze Medal</strong>. Since then, I've channeled that analytical foundation into mastering data structures &amp; algorithms (solving 600+ LeetCode problems) and engineering real-world software.
+                    My problem-solving journey began with competitive mathematics, where I was awarded the <strong className="text-white">International Mathematics Olympiad Bronze Medal</strong>. Since then, I've channeled that analytical foundation into mastering data structures &amp; algorithms (solving 697+ LeetCode problems) and engineering real-world software.
                   </p>
                   <p>
                     Currently, I'm working as a <strong className="text-white">Full-Stack Developer Intern at MSKard Business Solutions</strong>, building modern e-commerce platforms with Next.js, Node.js, TypeScript, and PostgreSQL.
@@ -520,10 +519,7 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. Industry Work Experience */}
-      <Experience />
-
-      {/* 6. LeetCode & Competitive Programming */}
+      {/* 5. LeetCode & Competitive Programming */}
       <LeetCodeStats />
 
       {/* 7. GitHub & Open Source Activity */}
@@ -595,6 +591,8 @@ export const AboutPage: React.FC = () => {
           >
             {/* Close Button */}
             <button
+              type="button"
+              aria-label="Close photo preview"
               onClick={() => setSelectedPhoto(null)}
               className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/75 border border-white/20 text-white flex items-center justify-center hover:bg-black hover:border-white transition-all cursor-pointer"
             >
@@ -605,7 +603,7 @@ export const AboutPage: React.FC = () => {
             <div className="w-full max-h-[85vh] bg-black flex items-center justify-center overflow-hidden p-2">
               <img
                 src={selectedPhoto}
-                alt=""
+                alt="Expanded campus community photo"
                 className="w-full max-h-[85vh] object-contain rounded-2xl"
               />
             </div>

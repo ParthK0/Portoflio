@@ -137,9 +137,9 @@ function calculateStreakFromCalendar(calendar: Record<string, number>): number {
       checkDate.setDate(checkDate.getDate() - 1);
     }
 
-    return Math.max(currentStreak, 90);
+    return currentStreak > 0 ? currentStreak : DEFAULT_LEETCODE_DATA.streak;
   } catch {
-    return 90;
+    return DEFAULT_LEETCODE_DATA.streak;
   }
 }
 
@@ -183,11 +183,11 @@ export async function fetchLeetCodeStats(username = "pk1662005"): Promise<LeetCo
         mediumSolved: data.mediumSolved || 361,
         hardSolved: data.hardSolved || 128,
         totalQuestions: data.totalQuestions || 3300,
-        contestRating: 1503, // Contest rating baseline from badge
-        ranking: data.ranking || 100581,
+        contestRating: data.contestRating ? Math.round(data.contestRating) : DEFAULT_LEETCODE_DATA.contestRating,
+        ranking: data.ranking || DEFAULT_LEETCODE_DATA.ranking,
         streak: calculatedStreak,
-        totalActiveDays: data.submissionCalendar ? Object.keys(data.submissionCalendar).length : 360,
-        acceptanceRate: "58.2%",
+        totalActiveDays: data.submissionCalendar ? Object.keys(data.submissionCalendar).length : DEFAULT_LEETCODE_DATA.totalActiveDays,
+        acceptanceRate: data.acceptanceRate || DEFAULT_LEETCODE_DATA.acceptanceRate,
         profileUrl: `https://leetcode.com/u/${username}/`,
         isLive: true,
         lastFetched: new Date().toISOString()

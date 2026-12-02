@@ -288,8 +288,9 @@ export const TechStackGlobe: React.FC = () => {
         ivp *= 0.94;
       }
 
-      const Rx = Math.min(W * 0.42, 540);
-      const Ry = Math.min(H * 0.38, 320);
+      const isMobile = W < 640;
+      const Rx = isMobile ? Math.min(W * 0.28, 175) : Math.min(W * 0.42, 540);
+      const Ry = isMobile ? Math.min(H * 0.30, 220) : Math.min(H * 0.38, 320);
       const cy = Math.cos(yaw);
       const sy = Math.sin(yaw);
       const cp = Math.cos(pitch);
@@ -472,7 +473,8 @@ export const TechStackGlobe: React.FC = () => {
       stage.classList.remove('globe-drag');
     };
 
-    const onStageClick = () => {
+    const onStageClick = (e: MouseEvent) => {
+      e.stopPropagation();
       if (moved) return;
       pinnedRef.current = -1;
       hoverRef.current = -1;
@@ -515,9 +517,10 @@ export const TechStackGlobe: React.FC = () => {
       <div
         id="globe-stage"
         ref={stageRef}
-        className="relative w-full h-[75vh] min-h-[620px] max-h-[880px] overflow-hidden select-none cursor-grab active:cursor-grabbing bg-[#07070a]"
+        data-no-cycle="true"
+        className="relative w-full h-[68vh] min-h-[500px] max-h-[820px] sm:h-[75vh] sm:min-h-[620px] sm:max-h-[880px] overflow-hidden select-none cursor-grab active:cursor-grabbing bg-[#07070a]"
         style={{
-          touchAction: 'pan-y',
+          touchAction: 'none',
         }}
       >
         {/* Background Canvas for stars, surface dots, and constellation lines */}
@@ -593,7 +596,7 @@ export const TechStackGlobe: React.FC = () => {
                   handleItemClick(e as unknown as React.MouseEvent, i);
                 }
               }}
-              className={`globe-item absolute left-0 top-0 whitespace-nowrap cursor-pointer font-extrabold tracking-tight text-[clamp(15px,2vw,26px)] leading-none px-0.5 py-0 transition-[color,text-shadow,filter] duration-150 select-none outline-none focus-visible:ring-2 focus-visible:ring-white rounded-md ${
+              className={`globe-item absolute left-0 top-0 max-w-[140px] sm:max-w-none text-center sm:whitespace-nowrap cursor-pointer font-extrabold tracking-tight text-[clamp(12px,3.2vw,16px)] sm:text-[clamp(15px,2vw,26px)] leading-tight sm:leading-none px-0.5 py-0 transition-[color,text-shadow,filter] duration-150 select-none outline-none focus-visible:ring-2 focus-visible:ring-white rounded-md ${
                 isItemActive ? 'globe-item-active' : ''
               } ${isDim ? 'globe-item-dim' : ''}`}
               style={{
@@ -660,15 +663,31 @@ export const TechStackGlobe: React.FC = () => {
                   </span>
                 </h3>
                 {pinnedCategory !== null && (
-                  <span
-                    className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded font-bold"
-                    style={{
-                      backgroundColor: `rgba(${rgb.r},${rgb.g},${rgb.b},0.25)`,
-                      color: lightColor,
-                    }}
-                  >
-                    PINNED
-                  </span>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span
+                      className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded font-bold"
+                      style={{
+                        backgroundColor: `rgba(${rgb.r},${rgb.g},${rgb.b},0.25)`,
+                        color: lightColor,
+                      }}
+                    >
+                      PINNED
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Close skill details"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        pinnedRef.current = -1;
+                        hoverRef.current = -1;
+                        setPinnedCategory(null);
+                        setActiveCategory(null);
+                      }}
+                      className="w-6 h-6 rounded-full flex items-center justify-center text-xs text-[#A0A0A0] hover:text-white bg-white/5 hover:bg-white/15 transition-colors cursor-pointer"
+                    >
+                      ✕
+                    </button>
+                  </div>
                 )}
               </div>
 

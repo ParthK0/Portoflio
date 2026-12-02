@@ -575,7 +575,7 @@ export const Hero: React.FC = () => {
       {/* Intro Center Tagline */}
       <div
         id="tg"
-        className={`fixed z-[26] left-[calc(50%+110px)] top-1/2 -translate-y-1/2 font-outfit font-semibold text-[22px] tracking-wide pointer-events-none transition-opacity duration-700 ${orbitMode === 'intro' ? 'opacity-100' : 'opacity-0'
+        className={`fixed z-[26] left-1/2 -translate-x-1/2 top-[calc(50%+170px)] sm:left-[calc(50%+110px)] sm:top-1/2 sm:translate-x-0 sm:-translate-y-1/2 font-outfit font-semibold text-[18px] sm:text-[22px] tracking-wide whitespace-nowrap pointer-events-none transition-opacity duration-700 ${orbitMode === 'intro' ? 'opacity-100' : 'opacity-0'
           }`}
         style={{ color: accentColor }}
       >
@@ -586,8 +586,8 @@ export const Hero: React.FC = () => {
       <canvas id="lg" ref={orbitalCanvasRef} className="fixed inset-0 z-25 pointer-events-none" />
 
       {/* 420vh Sticky Stage Wrapper */}
-      <main ref={mainTrackRef} className="relative w-full h-[420vh]">
-        <div id="stage" className="sticky top-0 h-screen w-full overflow-hidden bg-[#101010] select-none">
+      <main id="hero" ref={mainTrackRef} className="relative w-full h-[420vh]">
+        <div id="stage" className="sticky top-0 h-screen w-full overflow-hidden bg-[#101010]">
 
           {/* Top Navigation Bar: Scoped strictly to hero stage, hides smoothly on scroll */}
           <header className={`absolute inset-x-0 top-0 z-30 flex justify-end items-center px-6 sm:px-16 py-8 sm:py-10 pointer-events-none transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
@@ -694,7 +694,7 @@ export const Hero: React.FC = () => {
           <section
             id="sheet"
             ref={sheetRef}
-            className="absolute inset-0 z-20 transition-colors duration-500 pt-[12vh] sm:pt-[14vh] px-6 sm:px-16 text-[#101010] pointer-events-auto"
+            className="absolute inset-0 z-20 transition-colors duration-500 pt-[10vh] sm:pt-[14vh] pb-8 md:pb-0 px-6 sm:px-16 text-[#101010] pointer-events-auto overflow-y-auto md:overflow-hidden"
             style={{
               backgroundColor: accentColor,
               clipPath: 'ellipse(100% 0% at 50% 100%)',
@@ -716,22 +716,22 @@ export const Hero: React.FC = () => {
             <div
               id="cols"
               ref={colsRef}
-              className="relative grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-start gap-4 md:gap-[2.5vw] lg:gap-[4vw] text-[#101010]"
+              className="relative grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-start gap-2.5 sm:gap-4 md:gap-[2.5vw] lg:gap-[4vw] text-[#101010]"
             >
               {/* Left Column: THINK BUILD QUESTION (shifted more right, top-aligned) */}
-              <div className="order-2 md:order-1 font-outfit font-extrabold text-[clamp(34px,5vw,92px)] leading-[0.93] tracking-[-0.01em] uppercase md:pl-14 lg:pl-24 xl:pl-28 whitespace-nowrap">
+              <div className="order-2 md:order-1 font-outfit font-extrabold text-[clamp(24px,6.5vw,42px)] md:text-[clamp(34px,5vw,92px)] leading-[0.93] tracking-[-0.01em] uppercase md:pl-14 lg:pl-24 xl:pl-28 md:whitespace-nowrap">
                 THINK<br />
                 BUILD<br />
                 QUESTION
               </div>
 
               {/* Center Column: ABOUT ME (top-aligned to match Left and Right) */}
-              <div className={`order-1 md:order-2 text-center font-outfit font-bold text-[clamp(18px,1.8vw,24px)] tracking-[0.35em] ${sheetSubtleHeadingColor} uppercase pt-2 md:pt-3.5 lg:pt-4 whitespace-nowrap select-none`}>
+              <div className={`order-1 md:order-2 text-center font-outfit font-bold text-[clamp(14px,3.6vw,18px)] md:text-[clamp(18px,1.8vw,24px)] tracking-[0.3em] md:tracking-[0.35em] ${sheetSubtleHeadingColor} uppercase pt-1 md:pt-3.5 lg:pt-4 whitespace-nowrap select-none`}>
                 ABOUT ME
               </div>
 
               {/* Right Column: UNDERSTAND REFINE (top-aligned to match ABOUT ME) */}
-              <div className="order-3 md:order-3 font-outfit font-extrabold text-[clamp(34px,5vw,92px)] leading-[0.93] tracking-[-0.01em] uppercase text-left md:text-right whitespace-nowrap">
+              <div className="order-3 md:order-3 font-outfit font-extrabold text-[clamp(24px,6.5vw,42px)] md:text-[clamp(34px,5vw,92px)] leading-[0.93] tracking-[-0.01em] uppercase text-left md:text-right md:whitespace-nowrap">
                 UNDERSTAND<br />
                 REFINE
               </div>
@@ -741,7 +741,7 @@ export const Hero: React.FC = () => {
             <div
               id="body"
               ref={bodyTextRef}
-              className="relative mt-5 md:mt-2 md:ml-[44%] lg:ml-[46%] max-w-full md:max-w-[54%] font-outfit font-medium text-[clamp(13px,1.15vw,17px)] leading-[1.48] text-[#101010]/95 space-y-2.5 sm:space-y-3"
+              className="relative mt-4 md:mt-2 md:ml-[44%] lg:ml-[46%] max-w-full md:max-w-[54%] font-outfit font-medium text-[clamp(13px,1.15vw,17px)] leading-[1.45] md:leading-[1.48] text-[#101010]/95 space-y-2 sm:space-y-3"
             >
               <p>
                 I’ve always been drawn to problems that don’t have an obvious answer.
@@ -761,13 +761,13 @@ export const Hero: React.FC = () => {
             <div
               id="big"
               ref={bigTextRef}
-              className={`relative md:absolute mt-6 md:mt-0 left-0 md:left-6 sm:md:left-16 right-0 md:right-6 sm:md:right-16 md:bottom-[5vh] sm:md:bottom-[7vh] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-[2vw] font-outfit ${sheetTaglineColor}`}
+              className={`relative md:absolute mt-5 md:mt-0 left-0 md:left-6 sm:md:left-16 right-0 md:right-6 sm:md:right-16 md:bottom-[5vh] sm:md:bottom-[7vh] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-[2vw] font-outfit ${sheetTaglineColor}`}
             >
-              <span className="font-extrabold text-[clamp(28px,5vw,94px)] leading-none">
+              <span className="font-extrabold text-[clamp(24px,6vw,40px)] md:text-[clamp(28px,5vw,94px)] leading-none">
                 Built to <span className="underline-anim">understand</span>
               </span>
               <hr className={`flex-1 border-0 h-[1px] ${sheetDividerColor} hidden sm:block`} />
-              <small className="font-outfit font-semibold text-[clamp(12px,1.15vw,18px)] opacity-90 whitespace-nowrap">
+              <small className="font-outfit font-semibold text-[clamp(12px,1.15vw,18px)] opacity-90 sm:whitespace-nowrap">
                 curious by nature. engineering by choice.
               </small>
             </div>

@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { useLocation } from 'react-router-dom';
 
 interface PageTransitionProps {
   children: React.ReactNode;
@@ -30,9 +31,13 @@ const pageVariants = {
 };
 
 export const PageTransition: React.FC<PageTransitionProps> = ({ children, className = '' }) => {
+  const { hash } = useLocation();
+
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+    if (!hash) {
+      window.scrollTo(0, 0);
+    }
+  }, [hash]);
 
   return (
     <motion.div
