@@ -440,3 +440,34 @@
 .animate-photo-marquee:hover {
   animation-play-state: paused;
 }
+
+/* ========================================================
+   HERO MARQUEE TICKER & CUSTOM CURSOR HOVER STATE
+   ======================================================== */
+@keyframes hero-marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: hero-marquee-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+#cd.big-c {
+  width: 28px;
+  height: 28px;
+  margin: -14px;
+  background-color: var(--accent-subtle-2) !important;
+  border: 1.5px solid var(--accent-primary);
+}

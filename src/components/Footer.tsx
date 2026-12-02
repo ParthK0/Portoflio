@@ -19,7 +19,9 @@ import {
   CheckCircle2,
   AlertCircle,
   Globe,
-  Code2
+  Code2,
+  ShieldCheck,
+  X
 } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import { PERSONAL_INFO } from '../data/portfolioData';
@@ -44,9 +46,19 @@ export const Footer: React.FC = () => {
 
   // States & Form Ref
   const [copied, setCopied] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    if (!privacyOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPrivacyOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [privacyOpen]);
 
   // Math helpers
   const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
@@ -594,6 +606,16 @@ export const Footer: React.FC = () => {
             <Link to="/work" className="hover:text-white transition-colors">Work</Link>
             <Link to="/about" className="hover:text-white transition-colors">About</Link>
             <Link to="/contact" className="hover:text-white transition-colors">Contact</Link>
+            <button
+              type="button"
+              onClick={() => {
+                sound.playBlip(680, 0.03);
+                setPrivacyOpen(true);
+              }}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              Privacy
+            </button>
 
             <button
               onClick={scrollToTop}
@@ -606,6 +628,50 @@ export const Footer: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Privacy Notice Modal */}
+      {privacyOpen && (
+        <div
+          onClick={() => setPrivacyOpen(false)}
+          className="fixed inset-0 z-[99990] bg-[#101010]/80 backdrop-blur-md flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="privacy-modal-title"
+            className="max-w-md w-full p-6 rounded-2xl bg-[#161616] border border-[#262626] shadow-2xl space-y-4 font-mono text-xs text-[#AAAAAA]"
+          >
+            <div className="flex items-center justify-between text-[#EEECE6] pb-2 border-b border-[#262626]">
+              <div id="privacy-modal-title" className="flex items-center gap-2 font-bold uppercase">
+                <ShieldCheck className="w-4 h-4" style={{ color: accentColor }} />
+                <span>Privacy Notice</span>
+              </div>
+              <button
+                type="button"
+                aria-label="Close privacy notice"
+                onClick={() => setPrivacyOpen(false)}
+                className="p-1 hover:text-[#FFFFFF] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <p className="leading-relaxed">
+              This portfolio operates strictly without third-party ad trackers, third-party cookies, or invasive telemetry. All interactions and 3D simulations run 100% locally on your device hardware at 60 FPS.
+            </p>
+            <div className="pt-2 text-right">
+              <button
+                type="button"
+                onClick={() => setPrivacyOpen(false)}
+                className="px-4 py-1.5 rounded-full text-[#101010] font-bold cursor-pointer"
+                style={{ backgroundColor: accentColor }}
+              >
+                ACKNOWLEDGE
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </footer>
   );
 };

@@ -1,10 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
-import {
-  ShieldCheck,
-  X
-} from 'lucide-react';
 import { TechStackGlobe } from './TechStackGlobe';
 
 const FALLBACK_PORTRAIT =
@@ -47,52 +43,112 @@ export const Hero: React.FC = () => {
   const cursorRef = useRef<HTMLDivElement>(null);
 
   // States
-  const [orbitMode, setOrbitMode] = useState<'intro' | 'docked' | 'orbit'>('intro');
-  const [typedName, setTypedName] = useState('');
-  const [privacyOpen, setPrivacyOpen] = useState(false);
+  const isAlreadyBooted = () => {
+    try {
+      return sessionStorage.getItem('parth_portfolio_booted') === 'true';
+    } catch {
+      return false;
+    }
+  };
+
+  const [orbitMode, setOrbitMode] = useState<'intro' | 'docked' | 'orbit'>(() =>
+    isAlreadyBooted() ? 'docked' : 'intro'
+  );
+  const [typedName, setTypedName] = useState(() =>
+    isAlreadyBooted() ? 'Parth Khowal' : ''
+  );
   const [isSheetOver, setIsSheetOver] = useState(false);
-  const [hasEntered, setHasEntered] = useState<boolean>(false);
+  const [hasEntered, setHasEntered] = useState<boolean>(() => isAlreadyBooted());
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
+
+  // Refs to read dynamic state inside the 60FPS canvas loop without restarting it
+  const orbitModeRef = useRef(orbitMode);
+  const isSheetOverRef = useRef(isSheetOver);
+  const accentColorRef = useRef(accentColor);
+
+  useEffect(() => {
+    orbitModeRef.current = orbitMode;
+  }, [orbitMode]);
+
+  useEffect(() => {
+    isSheetOverRef.current = isSheetOver;
+  }, [isSheetOver]);
+
+  useEffect(() => {
+    accentColorRef.current = accentColor;
+  }, [accentColor]);
 
   // Math helper
   const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
   const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-
-
 
   // 1. Initial Typewriter & Upward Intro Transition
   useEffect(() => {
     let animTimer: ReturnType<typeof setTimeout> | null = null;
     let typeStartTimer: ReturnType<typeof setTimeout> | null = null;
     let typeTimer: ReturnType<typeof setInterval> | null = null;
+    let started = isAlreadyBooted();
+
+    const clearTimers = () => {
+      if (animTimer) {
+        clearTimeout(animTimer);
+        animTimer = null;
+      }
+      if (typeStartTimer) {
+        clearTimeout(typeStartTimer);
+        typeStartTimer = null;
+      }
+      if (typeTimer) {
+        clearInterval(typeTimer);
+        typeTimer = null;
+      }
+    };
 
     const startAnimation = () => {
+      if (started) return;
+      started = true;
+      clearTimers();
       setHasEntered(true);
       setOrbitMode('docked');
-      // Typewriter name delayed so the slow upward emergence from bottom is savored
+
       const full = 'Parth Khowal';
       let i = 0;
+      setTypedName('');
       typeStartTimer = setTimeout(() => {
         typeTimer = setInterval(() => {
           setTypedName(full.slice(0, ++i));
-          if (i >= full.length && typeTimer) clearInterval(typeTimer);
-        }, 50);
+          if (i >= full.length && typeTimer) {
+            clearInterval(typeTimer);
+            typeTimer = null;
+          }
+        }, 45);
       }, 600);
     };
 
     const handleReveal = () => {
-      if (animTimer) clearTimeout(animTimer);
       startAnimation();
     };
 
+    const handleReplay = () => {
+      started = false;
+      clearTimers();
+      setHasEntered(false);
+      setOrbitMode('intro');
+      setTypedName('');
+      animTimer = setTimeout(startAnimation, 2800);
+    };
+
     window.addEventListener('hero-reveal', handleReveal);
-    animTimer = setTimeout(startAnimation, 2800);
+    window.addEventListener('replay-boot-sequence', handleReplay);
+
+    if (!started) {
+      animTimer = setTimeout(startAnimation, 2800);
+    }
 
     return () => {
-      if (animTimer) clearTimeout(animTimer);
-      if (typeStartTimer) clearTimeout(typeStartTimer);
-      if (typeTimer) clearInterval(typeTimer);
+      clearTimers();
       window.removeEventListener('hero-reveal', handleReveal);
+      window.removeEventListener('replay-boot-sequence', handleReplay);
     };
   }, []);
 
@@ -117,7 +173,7 @@ export const Hero: React.FC = () => {
 
     const onOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
-      const isInteractive = target && target.closest('a, button, input, .cursor-pointer');
+      const isInteractive = target && target.closest('a, button, input, [role="button"], .cursor-pointer');
       if (cursorRef.current) {
         if (isInteractive) {
           cursorRef.current.classList.add('big-c');
@@ -300,16 +356,20 @@ export const Hero: React.FC = () => {
         cursorRef.current.style.opacity = canvasFade <= 0.01 ? '0' : '1';
       }
 
-      orb += ((orbitMode === 'orbit' ? 1 : 0) - orb) * 0.05;
-      sh += ((isSheetOver ? 1 : 0) - sh) * 0.1;
+      const curOrbitMode = orbitModeRef.current;
+      const curSheetOver = isSheetOverRef.current;
+      const curAccent = accentColorRef.current;
+
+      orb += ((curOrbitMode === 'orbit' ? 1 : 0) - orb) * 0.05;
+      sh += ((curSheetOver ? 1 : 0) - sh) * 0.1;
 
       // 1. PARTICLES & CONSTELLATION NETWORK
       pg.clearRect(0, 0, W, H);
       const pa = 1 - clamp(p * 3, 0, 1);
       if (pa > 0.01) {
         const maxX = W * 0.67;
-        pg.fillStyle = accentColor;
-        pg.strokeStyle = accentColor;
+        pg.fillStyle = curAccent;
+        pg.strokeStyle = curAccent;
 
         pts.forEach((q) => {
           q.x += q.vx;
@@ -378,7 +438,7 @@ export const Hero: React.FC = () => {
         const d = DK[b.k];
         const drift = b.k === 'ring' ? clamp(p / 0.3, 0, 1) * 28 : 0;
 
-        if (orbitMode === 'intro') {
+        if (curOrbitMode === 'intro') {
           tx = W / 2;
           ty = [H * 0.5, H * 0.31, H * 0.74][i];
         } else {
@@ -388,7 +448,7 @@ export const Hero: React.FC = () => {
         }
 
         // Gravity pull toward cursor
-        if (orb > 0.5 && orbitMode === 'orbit') {
+        if (orb > 0.5 && curOrbitMode === 'orbit') {
           const dd = Math.hypot(mx - b.x, my - b.y);
           if (dd < 240) {
             tx += (mx - b.x) * 0.18 * (1 - dd / 240);
@@ -400,13 +460,13 @@ export const Hero: React.FC = () => {
         b.vy = (b.vy + (ty - b.y) * 0.015) * 0.86;
         b.x += b.vx;
         b.y += b.vy;
-        b.s += ((orbitMode === 'intro' ? 1.9 : 1) * kk - b.s) * 0.08;
+        b.s += ((curOrbitMode === 'intro' ? 1.9 : 1) * kk - b.s) * 0.08;
       });
 
       // Render Orbital Paths & Live Coordinates
       if (orb > 0.01) {
         x.lineWidth = 1;
-        x.strokeStyle = accentColor;
+        x.strokeStyle = curAccent;
         x.globalAlpha = orb * 0.55;
 
         O.forEach((o) => {
@@ -420,7 +480,7 @@ export const Hero: React.FC = () => {
         });
 
         x.globalAlpha = orb;
-        x.fillStyle = accentColor;
+        x.fillStyle = curAccent;
         x.font = '9px JetBrains Mono, monospace';
 
         [
@@ -455,7 +515,7 @@ export const Hero: React.FC = () => {
         const r = b.r * b.s;
         x.beginPath();
         if (b.k === 'main') {
-          x.fillStyle = isSheetOver ? '#101010' : accentColor;
+          x.fillStyle = curSheetOver ? '#101010' : curAccent;
           x.arc(b.x, b.y, r, 0, Math.PI * 2);
           x.fill();
         } else if (b.k === 'dot') {
@@ -497,7 +557,7 @@ export const Hero: React.FC = () => {
       window.removeEventListener('resize', onResize);
       if (visibilityObserver) visibilityObserver.disconnect();
     };
-  }, [orbitMode, isSheetOver, accentColor]);
+  }, []);
 
 
 
@@ -604,10 +664,12 @@ export const Hero: React.FC = () => {
               <div id="copy" ref={copyBlockRef} className="flex flex-col">
                 {/* 1. Parth Khowal */}
                 <h1
-                  className="font-inter-tight font-extrabold text-[clamp(43px,6.5vw,101px)] leading-[0.98] tracking-[-0.035em] transition-colors duration-500"
+                  aria-label="Parth Khowal"
+                  className="relative font-inter-tight font-extrabold text-[clamp(43px,6.5vw,101px)] leading-[0.98] tracking-[-0.035em] transition-colors duration-500"
                   style={{ color: accentColor }}
                 >
-                  <span>{typedName || 'Parth Khowal'}</span>
+                  <span className="invisible select-none" aria-hidden="true">Parth Khowal</span>
+                  <span className="absolute inset-0" aria-hidden="true">{typedName}</span>
                 </h1>
 
                 {/* 2. Software Engineer */}
@@ -735,38 +797,6 @@ export const Hero: React.FC = () => {
           ))}
         </div>
       </div>
-
-      {/* Privacy Modal */}
-      {privacyOpen && (
-        <div className="fixed inset-0 z-[99990] bg-[#101010]/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="max-w-md w-full p-6 rounded-2xl bg-[#161616] border border-[#262626] shadow-2xl space-y-4 font-mono text-xs text-[#AAAAAA]">
-            <div className="flex items-center justify-between text-[#EEECE6] pb-2 border-b border-[#262626]">
-              <div className="flex items-center gap-2 font-bold uppercase">
-                <ShieldCheck className="w-4 h-4" style={{ color: accentColor }} />
-                <span>Privacy Notice</span>
-              </div>
-              <button
-                onClick={() => setPrivacyOpen(false)}
-                className="p-1 hover:text-[#FFFFFF] cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <p className="leading-relaxed">
-              This portfolio operates strictly without third-party ad trackers, third-party cookies, or invasive telemetry. All interactions and 3D simulations run 100% locally on your device hardware at 60 FPS.
-            </p>
-            <div className="pt-2 text-right">
-              <button
-                onClick={() => setPrivacyOpen(false)}
-                className="px-4 py-1.5 rounded-full text-[#101010] font-bold"
-                style={{ backgroundColor: accentColor }}
-              >
-                ACKNOWLEDGE
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 };
