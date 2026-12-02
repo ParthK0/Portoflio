@@ -422,12 +422,12 @@ export const PROJECTS: Project[] = [
     team: "Frontend Developer & UI Engineer • National Student Hackathon",
     category: "Interactive Web & Community",
     description: "Minecraft-inspired responsive event platform for a national student hackathon with 4 technical tracks (AI/ML, Blockchain, Cybersecurity, Game Dev) and ₹35,000 prize pool, featuring custom animations and Unstop integration.",
-    coverImage: "/images/quantcarft/hero.png",
+    coverImage: "/images/quantcraft/hero.png",
     gallery: [
-      "/images/quantcarft/hero.png",
-      "/images/quantcarft/about.png",
-      "/images/quantcarft/overview.png",
-      "/images/quantcarft/questions.png"
+      "/images/quantcraft/hero.png",
+      "/images/quantcraft/about.png",
+      "/images/quantcraft/overview.png",
+      "/images/quantcraft/questions.png"
     ],
     highlights: [
       "Built responsive UI components across desktop and mobile breakpoints with Next.js 16, React 19, Tailwind CSS, and Framer Motion.",

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, Command, ArrowRight, Palette, Volume2, VolumeX, Mail, Github, Linkedin, Check, X, Terminal, FileText, Code2 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import { PERSONAL_INFO } from '../data/portfolioData';
 import { sound } from '../utils/audio';
 
 interface ActionItem {
@@ -55,7 +56,7 @@ export const CommandPalette: React.FC = () => {
   };
 
   const copyEmail = () => {
-    navigator.clipboard.writeText('parthkhowal@gmail.com');
+    navigator.clipboard.writeText(PERSONAL_INFO.email);
     setCopiedEmail(true);
     sound.playClick(900, 0.05);
     setTimeout(() => {
@@ -186,7 +187,7 @@ export const CommandPalette: React.FC = () => {
       id: 'act-copy-email',
       category: 'Actions',
       label: copiedEmail ? 'Copied to Clipboard!' : 'Copy Email Address',
-      detail: 'parthkhowal@gmail.com',
+      detail: PERSONAL_INFO.email,
       icon: copiedEmail ? <Check className="w-4 h-4 text-emerald-400" /> : <Mail className="w-4 h-4" />,
       perform: copyEmail,
     },
@@ -197,7 +198,7 @@ export const CommandPalette: React.FC = () => {
       detail: 'github.com/ParthK0',
       icon: <Github className="w-4 h-4" />,
       perform: () => {
-        window.open('https://github.com/ParthK0', '_blank');
+        window.open(PERSONAL_INFO.github, '_blank', 'noopener,noreferrer');
         setIsOpen(false);
       },
     },
@@ -208,7 +209,7 @@ export const CommandPalette: React.FC = () => {
       detail: 'leetcode.com/u/pk1662005 (697+ solved, streak)',
       icon: <Code2 className="w-4 h-4" />,
       perform: () => {
-        window.open('https://leetcode.com/u/pk1662005/', '_blank');
+        window.open(PERSONAL_INFO.leetcode, '_blank', 'noopener,noreferrer');
         setIsOpen(false);
       },
     },
@@ -216,10 +217,10 @@ export const CommandPalette: React.FC = () => {
       id: 'act-linkedin',
       category: 'External',
       label: 'Open LinkedIn Profile',
-      detail: 'linkedin.com/in/parth-khowal-a9299428b',
+      detail: PERSONAL_INFO.linkedin.replace(/^https?:\/\//, ''),
       icon: <Linkedin className="w-4 h-4" />,
       perform: () => {
-        window.open('https://www.linkedin.com/in/parth-khowal-a9299428b', '_blank');
+        window.open(PERSONAL_INFO.linkedin, '_blank', 'noopener,noreferrer');
         setIsOpen(false);
       },
     },
